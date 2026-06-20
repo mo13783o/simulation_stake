@@ -1,0 +1,6 @@
+build/
+install/
+log/
+.消毒/
+*.pyc
+.vscode/

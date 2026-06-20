@@ -1,0 +1,550 @@
+
+<robot name="environment_hospital">
+
+  <link name="world"/>
+  
+  <joint name="world_to_map" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="map"/>
+  </joint>  
+
+  <link name="map">
+    <inertial>
+      <origin xyz="0.510481948710232 -1.41449294913627 -0.760480037601554" rpy="0 0 0" />
+      <mass value="1747896.10876103" />
+      <inertia
+        ixx="134531091.565279"
+        ixy="622603.89423009"
+        ixz="-709803.907090324"
+        iyy="229609165.558033"
+        iyz="-281815.086239314"
+        izz="345235356.766659" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/hospital_building.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/hospital_building.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="elevator">
+    <inertial>
+      <origin xyz="-2.33840724561674E-15 0.424363078454137 -1.59861048097854" rpy="0 0 0" />
+      <mass value="9043.5" />
+      <inertia
+        ixx="28266.8368641441"
+        ixy="-9.93628430119987E-12"
+        ixz="-4.49600733341028E-12"
+        iyy="27454.4185453123"
+        iyz="42.4272533795002"
+        izz="24087.2120688319" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/elevator.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/elevator.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="elevator_j" type="fixed">
+    <origin xyz="-0.0202885536421744 12.6667444717319 3.5" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="elevator" />
+  </joint>
+
+  <!-- Box 1 -->
+  <link name="box_1">
+    <inertial>
+      <origin xyz="-13.2181146796094 -6.12987633263706 0.12390923566879" rpy="0 0 0" />
+      <mass value="25.12" />
+      <inertia
+        ixx="0.43503459699713"
+        ixy="-9.78341734793394E-19"
+        ixz="-2.02548776680052E-17"
+        iyy="0.360298279723992"
+        iyz="-3.68664003377971E-06"
+        izz="0.472570983939805" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="box_1_joint" type="fixed">
+    <origin xyz="0.23837 10.862 1.85462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="box_1" />
+  </joint>
+
+  <!-- Box 2 -->
+  <link name="box_2">
+    <inertial>
+      <origin xyz="-13.2181146796094 -6.12987633263706 0.12390923566879" rpy="0 0 0" />
+      <mass value="25.12" />
+      <inertia
+        ixx="0.435034596997138"
+        ixy="1.96724026066093E-16"
+        ixz="-3.02794316720452E-17"
+        iyy="0.360298279723993"
+        iyz="-3.68664003476462E-06"
+        izz="0.472570983939813" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="box_2_joint" type="fixed">
+    <origin xyz="26.231 -2.0532 1.85462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="box_2" />
+  </joint>
+
+  <!-- Box 3 -->
+  <link name="box_3">
+    <inertial>
+      <origin xyz="-13.2181146796094 -6.13987633263706 0.12390923566879" rpy="0 0 0" />
+      <mass value="25.12" />
+      <inertia
+        ixx="0.43503459699714"
+        ixy="1.12632240558722E-16"
+        ixz="1.92100598300099E-17"
+        iyy="0.360298279723991"
+        iyz="-3.68664003410514E-06"
+        izz="0.472570983939816" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="box_3_joint" type="fixed">
+    <origin xyz="26.666 10.934 -2.6454" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="box_3" />
+  </joint>
+
+  <!-- Box 4 -->
+  <link name="box_4">
+    <inertial>
+      <origin xyz="-13.2181146796094 -6.12987633263706 0.12390923566879" rpy="0 0 0" />
+      <mass value="25.12" />
+      <inertia
+        ixx="0.435034596997147"
+        ixy="3.18198934569909E-16"
+        ixz="1.34852231050051E-17"
+        iyy="0.360298279723991"
+        iyz="-3.68664003493917E-06"
+        izz="0.472570983939823" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/box.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="box_4_joint" type="fixed">
+    <origin xyz="-0.063501 -2.1092 -2.6454" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="box_4" />
+  </joint>
+
+  <!-- Door 1 -->
+  <link name="door_1">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_1_joint" type="fixed">
+    <origin xyz="-0.020289 -2.0033 -3.0954" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_1" />
+  </joint>
+
+  <!-- Door 2 -->
+  <link name="door_2">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_2_joint" type="fixed">
+    <origin xyz="-0.020233 11.093 -3.0954" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_2" />
+  </joint>
+
+  <!-- Door 3 -->
+  <link name="door_3">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_3_joint" type="fixed">
+    <origin xyz="18.666 11.093 -3.0954" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_3" />
+  </joint>
+
+  <!-- Door 4 -->
+  <link name="door_4">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_4_joint" type="fixed">
+    <origin xyz="18.666 -2.0033 -3.0954" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_4" />
+  </joint>
+
+  <!-- Door 5 -->
+  <link name="door_5">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_5_joint" type="fixed">
+    <origin xyz="18.666 -2.0033 0.40462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_5" />
+  </joint>
+
+  <!-- Door 6 -->
+  <link name="door_6">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_6_joint" type="fixed">
+    <origin xyz="18.666 11.093 0.40462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_6" />
+  </joint>
+
+  <!-- Door 7 -->
+  <link name="door_7">
+    <inertial>
+      <origin xyz="-9.34300912418037 -8.20602001701575 1.5" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_7_joint" type="fixed">
+    <origin xyz="-0.020289 -2.0033 0.40462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_7" />
+  </joint>
+
+  <!-- Door 8 -->
+  <link name="door_8">
+    <inertial>
+      <origin xyz="-9.60161405608705 -7.97496112657806 1.05" rpy="0 0 0" />
+      <mass value="1200" />
+      <inertia
+        ixx="1300"
+        ixy="0"
+        ixz="0"
+        iyy="903.999999999997"
+        iyz="0"
+        izz="403.999999999999" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/sliding_door.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="door_8_joint" type="fixed">
+    <origin xyz="-0.020289 11.093 0.40462" rpy="0 0 0" />
+    <parent link="map" />
+    <child link="door_8" />
+  </joint>
+
+  <gazebo reference="box_1">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1e6</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="box_2">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1e6</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="box_3">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1e6</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="box_4">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>1e6</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo reference="map">
+    <mu1>100.0</mu1>
+    <mu2>50.0</mu2>
+    
+    <kp>1000000.0</kp>
+    <kd>1.0</kd>
+    
+    <minDepth>0.001</minDepth>
+    <maxVel>100.0</maxVel>
+  </gazebo>
+
+</robot>

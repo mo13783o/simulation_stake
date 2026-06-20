@@ -1,0 +1,73 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+diff_drive_controller:
+  ros__parameters:
+
+    left_wheel_names: ["LF_below_joint", "LB_below_joint"]
+    right_wheel_names: ["RF_below_joint", "RB_below_joint"]
+
+    wheel_separation: 0.6208
+    wheel_radius: 0.1
+
+    publish_rate: 50.0
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+
+    use_stamped_vel: false
+    position_feedback: true
+    open_loop: false
+
+    cmd_vel_timeout: 0.5
+    publish_limited_velocity: true
+    velocity_rolling_window_size: 10
+
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 3.8
+    linear.x.min_velocity: -3.8
+    linear.x.has_acceleration_limits: true
+    linear.x.max_acceleration: 5.5
+    linear.x.min_acceleration: -5.5
+
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 20.5
+    angular.z.min_velocity: -20.5
+    angular.z.has_acceleration_limits: true
+    angular.z.max_acceleration: 30.0
+    angular.z.min_acceleration: -30.0
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - j1_arm_joint
+      - j2_arm_joint
+      - j3_arm_joint
+      - j4_arm_joint
+      - j5_arm_joint
+      - j6_arm_joint
+      - left_finger_joint
+      - right_finger_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    allow_partial_joints_goal: false
+    open_loop_control: true
+    constraints:
+      goal_time: 0.0
+      stopped_velocity_tolerance: 0.01

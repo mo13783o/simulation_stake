@@ -1,0 +1,1049 @@
+<robot name="robot">
+
+  <!-- ==================== BASE LINK ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0 0.05 0.0" rpy="0 0 0" />
+      <mass value="2.16" />
+      <inertia
+        ixx="0.136"
+        ixy="0.00032"
+        ixz="-0.0132"
+        iyy="0.156"
+        iyz="0.0"
+        izz="0.217" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.957 0.957 0.957 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/base_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== LB ABOVE ==================== -->
+  <link name="LB_above_link">
+    <inertial>
+      <origin xyz="-0.00435 0 -0.0176" rpy="0 0 0" />
+      <mass value="0.021" />
+      <inertia
+        ixx="6.84e-05"
+        ixy="0"
+        ixz="-1.10e-05"
+        iyy="7.08e-05"
+        iyz="0"
+        izz="6.97e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LB_above_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792 0.820 0.933 1" />
+      </material>
+    </visual>
+  </link>
+
+  <joint name="LB_above_joint" type="fixed">
+    <origin xyz="-0.400 0.244 -0.158" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="LB_above_link" />
+  </joint>
+
+  <!-- ==================== LB BELOW ==================== -->
+  <link name="LB_below_link">
+    <inertial>
+      <origin xyz="0 0 -0.032" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia
+        ixx="1.31e-04"
+        ixy="0"
+        ixz="0"
+        iyy="1.31e-04"
+        iyz="0"
+        izz="2.44e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LB_below_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.596 0.620 0.631 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LB_below_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="LB_below_joint" type="continuous">
+    <origin xyz="-0.030 0.032 -0.093" rpy="-1.5708 0 0" />
+    <parent link="LB_above_link" />
+    <child link="LB_below_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+    <dynamics damping="0.0" friction="0.1" />
+  </joint>
+
+  <!-- ==================== RB ABOVE ==================== -->
+  <link name="RB_above_link">
+    <inertial>
+      <origin xyz="-0.00435 0 -0.0176" rpy="0 0 0" />
+      <mass value="0.021" />
+      <inertia
+        ixx="6.84e-05"
+        ixy="0"
+        ixz="-1.10e-05"
+        iyy="7.08e-05"
+        iyz="0"
+        izz="6.97e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RB_above_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792 0.820 0.933 1" />
+      </material>
+    </visual>
+  </link>
+
+  <joint name="RB_above_joint" type="fixed">
+    <origin xyz="-0.400 -0.245 -0.158" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="RB_above_link" />
+  </joint>
+
+  <!-- ==================== RB BELOW ==================== -->
+  <link name="RB_below_link">
+    <inertial>
+      <origin xyz="0 0 0.035" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia
+        ixx="1.31e-04"
+        ixy="0"
+        ixz="0"
+        iyy="1.31e-04"
+        iyz="0"
+        izz="2.44e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RB_below_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.596 0.620 0.631 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RB_below_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RB_below_joint" type="continuous">
+    <origin xyz="-0.030 -0.035 -0.093" rpy="-1.5708 0 0" />
+    <parent link="RB_above_link" />
+    <child link="RB_below_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+    <dynamics damping="0.0" friction="0.1" />
+  </joint>
+
+  <!-- ==================== LF ABOVE ==================== -->
+  <link name="LF_above_link">
+    <inertial>
+      <origin xyz="-0.00584 0 -0.0284" rpy="0 0 0" />
+      <mass value="0.028" />
+      <inertia
+        ixx="8.21e-05"
+        ixy="0"
+        ixz="-1.41e-05"
+        iyy="1.00e-04"
+        iyz="0"
+        izz="1.01e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LF_above_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.667 0.698 0.769 1" />
+      </material>
+    </visual>
+
+  </link>
+
+  <joint name="LF_above_joint" type="fixed">
+    <origin xyz="0.400 0.275 -0.136" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="LF_above_link" />
+  </joint>
+
+  <!-- ==================== LF BELOW ==================== -->
+  <link name="LF_below_link">
+    <inertial>
+      <origin xyz="0 0 -0.034" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia
+        ixx="2.88e-04"
+        ixy="0"
+        ixz="0"
+        iyy="2.88e-04"
+        iyz="0"
+        izz="5.26e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LF_below_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.8 0.549 0.094 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/LF_below_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="LF_below_joint" type="continuous">
+    <origin xyz="-0.034 0.034 -0.100" rpy="-1.5708 0 0" />
+    <parent link="LF_above_link" />
+    <child link="LF_below_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="500" velocity="20" />
+    <dynamics damping="0.0" friction="0.1" />
+  </joint>
+
+  <!-- ==================== RF ABOVE ==================== -->
+  <link name="RF_above_link">
+    <inertial>
+      <origin xyz="-0.00584 0 -0.0284" rpy="0 0 0" />
+      <mass value="0.028" />
+      <inertia
+        ixx="8.21e-05"
+        ixy="0"
+        ixz="-1.41e-05"
+        iyy="1.00e-04"
+        iyz="0"
+        izz="1.01e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RF_above_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.667 0.698 0.769 1" />
+      </material>
+    </visual>
+  </link>
+
+  <joint name="RF_above_joint" type="fixed">
+    <origin xyz="0.400 -0.275 -0.136" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="RF_above_link" />
+  </joint>
+
+  <!-- ==================== RF BELOW ==================== -->
+  <link name="RF_below_link">
+    <inertial>
+      <origin xyz="0 0 0.037" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia
+        ixx="2.88e-04"
+        ixy="0"
+        ixz="0"
+        iyy="2.88e-04"
+        iyz="0"
+        izz="5.26e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RF_below_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.8 0.549 0.094 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/RF_below_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RF_below_joint" type="continuous">
+    <origin xyz="-0.034 -0.037 -0.100" rpy="-1.5708 0 0" />
+    <parent link="RF_above_link" />
+    <child link="RF_below_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="500" velocity="20" />
+    <dynamics damping="0.0" friction="0.1" />
+  </joint>
+
+  <!-- ==================== ARM BASE ==================== -->
+  <link name="Arm_base_link">
+    <inertial>
+      <origin xyz="0.074 0.002 0.030" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia
+        ixx="2.23e-04"
+        ixy="8.6e-06"
+        ixz="4.2e-07"
+        iyy="2.12e-04"
+        iyz="5.0e-07"
+        izz="3.26e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/Arm_base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792 0.820 0.933 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/Arm_base_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Arm_base_joint" type="fixed">
+    <origin xyz="0.202 0.051 0.503" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Arm_base_link" />
+  </joint>
+
+  <!-- ==================== ARM J1 ==================== -->
+  <link name="j1_arm_link">
+    <inertial>
+      <origin xyz="0.004 0.042 0.063" rpy="0 0 0" />
+      <mass value="0.10" />
+      <inertia
+        ixx="2.39e-04"
+        ixy="-9.0e-06"
+        ixz="-1.2e-05"
+        iyy="1.20e-04"
+        iyz="-2.8e-05"
+        izz="2.84e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j1_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.012 0.208 1.0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j1_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j1_arm_joint" type="revolute">
+    <origin xyz="0.107 0.002 0.023" rpy="0 0 0" />
+    <parent link="Arm_base_link" />
+    <child link="j1_arm_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+  <!-- ==================== ARM J2 ==================== -->
+  <link name="j2_arm_link">
+    <inertial>
+      <origin xyz="0.049 -0.127 -0.068" rpy="0 0 0" />
+      <mass value="0.10" />
+      <inertia
+        ixx="1.74e-04"
+        ixy="6.7e-05"
+        ixz="-5.8e-07"
+        iyy="7.4e-05"
+        iyz="3.4e-07"
+        izz="2.36e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j2_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.012 0.208 1.0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j2_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j2_arm_joint" type="revolute">
+    <origin xyz="0.018 0.124 0.086" rpy="-1.5708 0 0.0407" />
+    <parent link="j1_arm_link" />
+    <child link="j2_arm_link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+  <!-- ==================== ARM J3 ==================== -->
+  <link name="j3_arm_link">
+    <inertial>
+      <origin xyz="0.014 -0.013 -0.029" rpy="0 0 0" />
+      <mass value="0.10" />
+      <inertia
+        ixx="1.08e-04"
+        ixy="2.2e-05"
+        ixz="4.5e-06"
+        iyy="1.19e-04"
+        iyz="-3.2e-06"
+        izz="1.43e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j3_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.012 0.208 1.0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j3_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j3_arm_joint" type="revolute">
+    <origin xyz="0.121 -0.251 -0.085" rpy="0 0 0" />
+    <parent link="j2_arm_link" />
+    <child link="j3_arm_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+  <!-- ==================== ARM J4 ==================== -->
+  <link name="j4_arm_link">
+    <inertial>
+      <origin xyz="0.025 0.001 0.063" rpy="0 0 0" />
+      <mass value="0.10" />
+      <inertia
+        ixx="1.15e-04"
+        ixy="9.2e-08"
+        ixz="-2.0e-05"
+        iyy="1.05e-04"
+        iyz="-1.4e-06"
+        izz="6.4e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j4_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792 0.820 0.933 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j4_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j4_arm_joint" type="revolute">
+    <origin xyz="0.073 -0.039 -0.035" rpy="1.5708 1.568 1.628" />
+    <parent link="j3_arm_link" />
+    <child link="j4_arm_link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+  <!-- ==================== ARM J5 ==================== -->
+  <link name="j5_arm_link">
+    <inertial>
+      <origin xyz="-0.0038 -0.0005 0.041" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia
+        ixx="3.2e-05"
+        ixy="-1.0e-06"
+        ixz="-2.3e-07"
+        iyy="4.1e-05"
+        iyz="-7.4e-08"
+        izz="4.3e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j5_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.745 0.737 0.729 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j5_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j5_arm_joint" type="revolute">
+    <origin xyz="0.046 0.004 0.155" rpy="0.749 -1.571 -0.669" />
+    <parent link="j4_arm_link" />
+    <child link="j5_arm_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+  <!-- ==================== ARM J6 ==================== -->
+  <link name="j6_arm_link">
+    <inertial>
+      <origin xyz="-0.00015 -0.00014 -0.050" rpy="0 0 0" />
+      <mass value="0.04" />
+      <inertia
+        ixx="7.9e-06"
+        ixy="5.0e-08"
+        ixz="5.5e-08"
+        iyy="7.8e-06"
+        iyz="3.9e-08"
+        izz="1.1e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j6_arm_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.282 0.278 0.239 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://helper/meshes/j6_arm_link.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j6_arm_joint" type="revolute">
+    <origin xyz="0.051 0.006 0.046" rpy="-1.571 1.496 -1.453" />
+    <parent link="j5_arm_link" />
+    <child link="j6_arm_link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.15" upper="3.15" effort="10" velocity="10" />
+    <dynamics damping="5.0" friction="2.0" />
+  </joint>
+
+<!-- ==================== GRIPPER BASE ==================== -->
+<link name="gripper_base_link">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.08"/>
+    <inertia ixx="1.0e-04" ixy="0" ixz="0"
+             iyy="1.0e-04" iyz="0"
+             izz="1.0e-04"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.06 0.08 0.03"/>
+    </geometry>
+    <material name="gripper_gray">
+      <color rgba="0.55 0.55 0.55 1.0"/>
+    </material>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.06 0.08 0.03"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="gripper_base_joint" type="fixed">
+  <parent link="j6_arm_link"/>
+  <child link="gripper_base_link"/>
+  <origin xyz="0 0 0.02" rpy="0 -1.5708 0"/>
+</joint>
+
+<!-- ==================== LEFT GRIPPER FINGER ==================== -->
+<link name="left_finger_link">
+  <inertial>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <mass value="0.03"/>
+    <inertia ixx="3.0e-05" ixy="0" ixz="0"
+             iyy="3.0e-05" iyz="0"
+             izz="3.0e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.08 0.02 0.05"/>
+    </geometry>
+    <material name="finger_dark">
+      <color rgba="0.25 0.25 0.25 1.0"/>
+    </material>
+  </visual>
+  <collision>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.08 0.02 0.05"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="left_finger_joint" type="prismatic">
+  <parent link="gripper_base_link"/>
+  <child link="left_finger_link"/>
+  <origin xyz="0.03 0.035 0" rpy="0 0 0"/>
+  <axis xyz="0 -1 0"/>
+  <limit lower="0.0" upper="0.03" effort="50" velocity="0.2"/>
+  <dynamics damping="5.0" friction="1.0"/>
+</joint>
+
+<!-- ==================== RIGHT GRIPPER FINGER ==================== -->
+<link name="right_finger_link">
+  <inertial>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <mass value="0.03"/>
+    <inertia ixx="3.0e-05" ixy="0" ixz="0"
+             iyy="3.0e-05" iyz="0"
+             izz="3.0e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.08 0.02 0.05"/>
+    </geometry>
+    <material name="finger_dark">
+      <color rgba="0.25 0.25 0.25 1.0"/>
+    </material>
+  </visual>
+  <collision>
+    <origin xyz="0.04 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.08 0.02 0.05"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="right_finger_joint" type="prismatic">
+  <parent link="gripper_base_link"/>
+  <child link="right_finger_link"/>
+  <origin xyz="0.03 -0.035 0" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+  <limit lower="0.0" upper="0.03" effort="50" velocity="0.2"/>
+  <dynamics damping="5.0" friction="1.0"/>
+</joint>
+
+  <!-- ==================== LIDAR ==================== -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="1.07e-04" ixy="0" ixz="0"
+               iyy="1.07e-04" iyz="0"
+               izz="1.60e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+      <material name="transparent">
+        <color rgba="1 1 1 0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="-0.01 0 -0.04" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== CAMERA ==================== -->
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="1.77e-05" ixy="0" ixz="0"
+               iyy="5.21e-06" iyz="0"
+               izz="1.77e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.025"/>
+      </geometry>
+      <material name="dark_red">
+        <color rgba="0.6 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.06 0.025"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.52 0 0.52" rpy="0 0 0"/>
+  </joint>
+  
+  <link name="camera_link_optical"></link>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_optical"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/> 
+  </joint>  
+
+
+  <!-- ==================== IMU ==================== -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="5.74e-07" ixy="0" ixz="0"
+               iyy="5.74e-07" iyz="0"
+               izz="1.04e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.025 0.008"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0.0 0.8 0.0 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.025 0.025 0.008"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.20" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== WHEEL FRICTION ==================== -->
+
+ <gazebo reference="LF_below_link">
+  <mu1>0.4</mu1>
+  <mu2>0.1</mu2>
+  <fdir1>1 0 0</fdir1>
+  <kp>100000</kp>
+  <kd>100</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>10.0</maxVel>
+</gazebo>
+
+<gazebo reference="RF_below_link">
+  <mu1>0.4</mu1>
+  <mu2>0.1</mu2>
+  <fdir1>1 0 0</fdir1>
+  <kp>100000</kp>
+  <kd>100</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>10.0</maxVel>
+</gazebo>
+
+<gazebo reference="LB_below_link">
+  <mu1>0.4</mu1>
+  <mu2>0.1</mu2>
+  <fdir1>1 0 0</fdir1>
+  <kp>100000</kp>
+  <kd>100</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>10.0</maxVel>
+</gazebo>
+
+<gazebo reference="RB_below_link">
+  <mu1>0.4</mu1>
+  <mu2>0.1</mu2>
+  <fdir1>1 0 0</fdir1>
+  <kp>100000</kp>
+  <kd>100</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>10.0</maxVel>
+</gazebo>
+ 
+  <!-- ==================== ROS2 CONTROL ==================== -->
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <!-- Wheels -->
+    <joint name="LF_below_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RF_below_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="LB_below_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RB_below_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <!-- Arm -->
+    <joint name="j1_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j2_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j3_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j4_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j5_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j6_arm_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    
+    <!-- Gripper -->
+    <joint name="left_finger_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_finger_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    
+  </ros2_control>
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>/home/mosrorr/simulation_ws/src/helper/config/arm_controllers.yaml</parameters>
+      <ros>
+        <remapping>diff_drive_controller/cmd_vel_unstamped:=/cmd_vel</remapping>
+      </ros>
+    </plugin>
+  </gazebo>
+
+  <!-- ==================== GAZEBO LIDAR ==================== -->
+  <gazebo reference="lidar_link">
+    <sensor name="laser" type="ray">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>true</visualize>
+      <update_rate>8</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>200</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.6</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <argument>~/out:=scan</argument>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- ==================== GAZEBO CAMERA ==================== -->
+<gazebo reference="camera_link">
+  <sensor name="camera" type="depth">
+    <pose>0 0 0 0 0 0</pose>
+    <visualize>true</visualize>
+    <update_rate>30</update_rate>
+
+    <camera name="front_camera">
+      <horizontal_fov>1.8</horizontal_fov>
+      <image>
+        <width>640</width>
+        <height>480</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.02</near>
+        <far>30.0</far>
+      </clip>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.007</stddev>
+      </noise>
+    </camera>
+
+    <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+      <ros>
+        <remapping>image_raw:=/camera/image_raw</remapping>
+        <remapping>camera_info:=/camera/camera_info</remapping>
+        <remapping>depth/image_raw:=/camera/depth/image_raw</remapping>
+        <remapping>points:=/camera/points</remapping>
+      </ros>
+      
+      <frame_name>camera_link_optical</frame_name>
+      
+      <hack_baseline>0.07</hack_baseline>
+      <pointCloudCutoff>0.02</pointCloudCutoff>
+      <pointCloudCutoffMax>30.0</pointCloudCutoffMax>
+    </plugin>
+  </sensor>
+</gazebo>
+
+  <!-- ==================== GAZEBO IMU ==================== -->
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200</update_rate>
+      <visualize>false</visualize>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <remapping>~/out:=/imu/data</remapping>
+        </ros>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+        <frame_name>imu_link</frame_name>
+        <gaussian_noise>0.01</gaussian_noise>
+      </plugin>
+      <imu>
+        <angular_velocity>
+          <x>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean><bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean><bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>2e-4</stddev>
+              <bias_mean>0.0000075</bias_mean><bias_stddev>0.0000008</bias_stddev>
+            </noise>
+          </z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean><bias_stddev>0.001</bias_stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean><bias_stddev>0.001</bias_stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0.0</mean><stddev>1.7e-2</stddev>
+              <bias_mean>0.1</bias_mean><bias_stddev>0.001</bias_stddev>
+            </noise>
+          </z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+</robot>

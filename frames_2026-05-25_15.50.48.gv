@@ -1,0 +1,20 @@
+digraph G {
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 50.244\nBuffer length: 4.1\nMost recent transform: 47.625\nOldest transform: 43.525\n"];
+"base_link" -> "Arm_base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "LB_above_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "LF_above_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "RB_above_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "RF_above_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"LF_above_link" -> "LF_below_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"RF_above_link" -> "RF_below_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"Arm_base_link" -> "j1_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"j1_arm_link" -> "j2_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"j2_arm_link" -> "j3_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"j3_arm_link" -> "j4_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"j4_arm_link" -> "j5_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+"j5_arm_link" -> "j6_arm_link"[label=" Broadcaster: default_authority\nAverage rate: 100.243\nBuffer length: 4.12\nMost recent transform: 47.635\nOldest transform: 43.515\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1779713448.2585142"[ shape=plaintext ] ;
+}->"odom";
+}
